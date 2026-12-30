@@ -1,0 +1,101 @@
+ANE4001E The file space for domain 'filespace-name' could not be found on the IBM Storage Protect server.
+Explanation
+The specified file space was expected to be found on the server, but it no longer exists. It is possible that a command was issued to delete the file space from the server while the current operation was in progress.
+
+System action
+IBM Storage Protect processing stops.
+
+User response
+Try the operation again. If the problem recurs, check the error log for any other messages that might indicate a reason for the failure. Try to correct any indicated problems, then try the operation again. If the problem persists, contact IBM technical support for further assistance.
+
+ANE4002E Error processing 'filespace-name': volume label does not exist
+Explanation
+The selected drive does not have a label.
+
+System action
+IBM Storage Protect is unable to do the requested operation without a drive or label entered.
+
+User response
+If the drive is a floppy drive, place a disk with a volume label in it and retry the operation. If the disk is a hard drive, ensure the drive has a volume label, and retry the operation.
+
+ANE4003E Error processing 'filespace-name': duplicate volume label encountered
+Explanation
+The selected drive has a duplicate volume label. Because IBM Storage Protect uses the volume label to keep track of backup/archive information, it cannot back up or archive files from a drive with a duplicate volume label.
+
+System action
+IBM Storage Protect cannot select the drive.
+
+User response
+If the volume needs to be available to the system, exit IBM Storage Protect, and assign a volume label to the drive. Restart IBM Storage Protect and retry the operation.
+
+ANE4004E Error processing 'filespace namepath-namefile-name': destination file or directory is write locked
+Explanation
+The file or directory being restored or retrieved from the server cannot be written to because the destination is write locked. Another operation might have the file open and will not allow it to be updated.
+
+System action
+File skipped.
+
+User response
+Either determine which operation has the file write locked, or restore the file to another name or location.
+
+ANE4005E Error processing 'filespace namepath-namefile-name': file not found
+Explanation
+The file being processed for backup, archive or migrate no longer exists on the client. Another process deletes the file before it can be backed up, archived or migrated by IBM Storage Protect.
+
+System action
+File skipped.
+
+User response
+None.
+
+ANE4006E Error processing 'filespace namepath-namefile-name': directory path not found
+Explanation
+The operating system returned a "path not found" status when IBM Storage Protect attempted to access the directory. You either have specified a directory that does not exist, as shown in the message (path-name), or the directory being processed no longer exists on the client because another process deleted it before it could be backed up or archived by IBM Storage Protect.
+
+System action
+The directory is skipped, processing continues
+
+User response
+Recheck all spelling and punctuation, particularly the placement of directory delimiters (for example, "\"). Correct the syntax if it is incorrect, then retry the operation. Ensure that the path is specified correctly and that the directory actually exists. Retry the command with the corrected path and directory name. If you cannot correct the directory name, use the Exclude option to exclude the directory from the operation.
+
+ANE4007E Error processing 'filespace namepath-namefile-name': access to the object is denied
+Explanation
+Access to the specified file or directory is denied. You tried to read from or write to a file and you do not have access permission for either the file or the directory.
+
+System action
+Processing stopped.
+
+User response
+Ensure that you specified the correct file or directory name, correct the permissions, or specify a new location. If HSMOPTIMIZEDRECALLONLY is set on the file system owner node, recall this file via optimized recall prior to the next backup.
+
+ANE4008E Error processing 'filespace namepath-namefile-name': file is temporarily unavailable
+Explanation
+File is temporarily unavailable.
+
+System action
+File skipped.
+
+User response
+Check and see if file is locked by other process. If not, retry the command.
+
+ANE4009E Error processing 'filespace namepath-namefile-name': disk full condition
+Explanation
+No more files can be restored or retrieved because the destination disk is full.
+
+System action
+The client prompts you for action:
+Retry this object
+Skip this object
+Abort the action
+User response
+Select the appropriate action for this object. Create some free space on the destination disk before you retry the operation. Another option is to restore or retrieve the file to another disk.
+
+ANE4010E Error processing 'filespace namepath-namefile-name': stale NFS handle
+Explanation
+An NFS file system becomes stale.
+
+System action
+File system skipped.
+
+User response
+Verify that the NFS file system is mounted. If the problem persists, unmount and remount the file system, then try the operation again.
